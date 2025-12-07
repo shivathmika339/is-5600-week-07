@@ -17,6 +17,7 @@ function App() {
         <Routes>
           <Route path="/" element={<CardList />} />
           <Route path="/product/:id" element={<SingleView />} />
+          <Route path="/products" element={<CardList />} />
           <Route path="/cart" element={<Cart />} />
           <Route path="/orders" element={<Orders />} />
         </Routes>
