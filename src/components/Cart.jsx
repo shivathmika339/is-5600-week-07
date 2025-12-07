@@ -1,12 +1,9 @@
-import React, { useContext } from 'react';
+import React from 'react';
 import PurchaseForm from './PurchaseForm';
+import { useCart } from '../state/CartProvider';
 
 const Cart = () => {
-  // TODO - get cart items from context
-  const cartItems = [];
-  const removeFromCart = () => {};
-  const updateItemQuantity = () => {};
-  const getCartTotal = () => {};
+  const { cartItems, removeFromCart, updateItemQuantity, getCartTotal } = useCart();
 
   return (
     <div className="center mw7 mv4">
@@ -24,30 +21,32 @@ const Cart = () => {
           <tbody>
             {cartItems && cartItems.map((item) => (
               <tr key={item._id}>
-                <td className="tl pv2">{item.description}</td>
+                <td className="tl pv2">{item.description ?? item.title ?? 'Product'}</td>
                 <td className="tr pv2">
-                  <a
+                  <button
                     className="pointer ba b--black-10 pv1 ph2 mr2"
-                    onClick={() => updateItemQuantity(item._id, -1)}
+                    onClick={() => updateItemQuantity(item._id, Math.max(0, item.quantity - 1))}
+                    aria-label={`Decrease quantity for ${item._id}`}
                   >
                     -
-                  </a>
-                  {item.quantity}
-                  <a
+                  </button>
+                  <span className="ph2">{item.quantity}</span>
+                  <button
                     className="pointer ba b--black-10 pv1 ph2 ml2"
-                    onClick={() => updateItemQuantity(item._id, 1)}
+                    onClick={() => updateItemQuantity(item._id, item.quantity + 1)}
+                    aria-label={`Increase quantity for ${item._id}`}
                   >
                     +
-                  </a>
+                  </button>
                 </td>
-                <td className="tr pv2">${item.price * item.quantity}</td>
+                <td className="tr pv2">${((item.price ?? 0) * (item.quantity ?? 0)).toFixed(2)}</td>
                 <td className="tr pv2">
-                  <a
+                  <button
                     className="pointer ba b--black-10 pv1 ph2"
                     onClick={() => removeFromCart(item)}
                   >
                     Remove
-                  </a>
+                  </button>
                 </td>
               </tr>
             ))}
